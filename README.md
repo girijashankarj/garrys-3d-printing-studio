@@ -21,6 +21,14 @@ pip install -e .
 python -m garrys_3d_print_hub interactive
 ```
 
+To generate the clean built-in Indian rangoli motif set:
+
+```bash
+python -m garrys_3d_print_hub motifs \
+  --config examples/fresh_indian_rangoli.json \
+  --output output/fresh_indian_rangoli
+```
+
 Or run a saved configuration:
 
 ```bash

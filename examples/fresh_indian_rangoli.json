@@ -1,0 +1,5 @@
+{
+  "plate": {"width_mm": 180, "depth_mm": 180, "height_mm": 180, "count": 3, "margin_mm": 4, "gap_mm": 4},
+  "panel": {"width_mm": 84, "depth_mm": 84, "thickness_mm": 2.6},
+  "filament": {"material": "PETG", "color": "black", "workflow": "single", "nozzle_mm": 0.4, "layer_height_mm": 0.2, "nozzle_temp_c": 245, "bed_temp_c": 70}
+}
