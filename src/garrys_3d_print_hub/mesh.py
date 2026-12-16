@@ -18,6 +18,16 @@ def write_ascii_stl(path, mesh):
         f.write("endsolid garrys_3d_print_hub\n")
 
 def mask_to_mesh(mask, ox, oy, thickness):
+    try:
+        from skimage.measure import marching_cubes
+        layers=max(2,int(round(float(thickness)*2)))
+        volume=np.zeros((mask.shape[0]+2,mask.shape[1]+2,layers+2),dtype=np.uint8)
+        volume[1:-1,1:-1,1:layers+1]=mask[:,:,None]
+        verts,faces,_,_=marching_cubes(volume,0.5,spacing=(1.0,1.0,float(thickness)/layers))
+        verts[:,0]+=oy-0.5; verts[:,1]+=ox-0.5; verts[:,2]-=float(thickness)/(2*layers)
+        return {'vertices':[tuple(v) for v in verts],'faces':[tuple(f) for f in faces]}
+    except ImportError:
+        pass
     mesh={"vertices":[],"faces":[]}; h,w=mask.shape
     for y in range(h):
         for x in range(w):
